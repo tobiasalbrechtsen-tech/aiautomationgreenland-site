@@ -446,7 +446,7 @@ footer a{color:#fff}
 <footer>
 <div class="wrap">
 <span>© <span id="yr">2026</span> AI Automation Greenland v/ Tobias Albrechtsen · Roald Amundsensvej 49, 1., 9210 Aalborg SØ · CVR-nr. 45906922</span>
-<span class="flinks"><a href="turisme.html">AI til turisme</a> · <a href="maritim.html">AI til maritim</a> · </span><a href="privatliv.html">Privatlivspolitik</a><span class="soc"><a href="https://www.facebook.com/aiautomationgreenland" target="_blank" rel="noopener" aria-label="Følg os på Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.4l.4-2.9h-2.8V9.1c0-.8.2-1.4 1.4-1.4h1.5V5.1c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5V21z"/></svg></a></span>
+<span class="flinks"><a href="turisme.html">AI til turisme</a> · <a href="maritim.html">AI til maritim</a> · </span><a href="privatliv.html">Privatlivspolitik</a><span class="cc-link"> · <a href="privatliv.html#cookies" data-cookie-indstillinger>Cookies</a></span><span class="soc"><a href="https://www.facebook.com/aiautomationgreenland" target="_blank" rel="noopener" aria-label="Følg os på Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.4l.4-2.9h-2.8V9.1c0-.8.2-1.4 1.4-1.4h1.5V5.1c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5V21z"/></svg></a></span>
 </div>
 </footer>
 <a class="fab" href="#kontakt">Book en plads</a>
@@ -461,10 +461,11 @@ if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Udfyld venligst navn og en gyl
 if(!FORM_ENDPOINT){ok.textContent=`Tak, ${n}. Formularen er en forhåndsvisning og sender ikke endnu. Den kobles til vores mail, når siden går live.`;ok.classList.add('show');return}
 const btn=f.querySelector('button[type=submit]');btn.disabled=true;ok.textContent='Sender …';ok.classList.add('show');
 try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
-if(!r.ok)throw new Error(r.status);f.reset();ok.textContent=`Tak, ${n}. Din besked er sendt, og vi vender tilbage inden for én arbejdsdag.`}catch(err){ok.textContent='Beskeden kunne ikke sendes. Skriv i stedet til kontakt@aiautomationgreenland.dk eller ring på +45 91 42 07 66.'}
+if(!r.ok)throw new Error(r.status);f.reset();window.agTrack&&window.agTrack('Lead');ok.textContent=`Tak, ${n}. Din besked er sendt, og vi vender tilbage inden for én arbejdsdag.`}catch(err){ok.textContent='Beskeden kunne ikke sendes. Skriv i stedet til kontakt@aiautomationgreenland.dk eller ring på +45 91 42 07 66.'}
 btn.disabled=false;});
 }
 </script>
+<script src="cookies.js" defer></script>
 <script type="module" src="chat.js"></script>
 </body>
 </html>
