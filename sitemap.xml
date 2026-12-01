@@ -5,24 +5,28 @@
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="da" href="https://aiautomationgreenland.dk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiautomationgreenland.dk/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiautomationgreenland.dk/"/>
   </url>
   <url>
     <loc>https://aiautomationgreenland.dk/en.html</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="da" href="https://aiautomationgreenland.dk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiautomationgreenland.dk/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiautomationgreenland.dk/"/>
   </url>
   <url>
     <loc>https://aiautomationgreenland.dk/turisme.html</loc>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="da" href="https://aiautomationgreenland.dk/turisme.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiautomationgreenland.dk/tourism.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiautomationgreenland.dk/turisme.html"/>
   </url>
   <url>
     <loc>https://aiautomationgreenland.dk/tourism.html</loc>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="da" href="https://aiautomationgreenland.dk/turisme.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiautomationgreenland.dk/tourism.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiautomationgreenland.dk/turisme.html"/>
   </url>
 <url><loc>https://aiautomationgreenland.dk/maritim.html</loc><priority>0.8</priority></url>
 <url><loc>https://aiautomationgreenland.dk/demo.html</loc><priority>0.7</priority></url>
