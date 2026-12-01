@@ -19,7 +19,7 @@
    COLOUR white, ink, fjord blue headings, Greenland red links
    TYPE Archivo headings + Inter text
    LAYOUT one readable column, max 70 characters */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07182a);--ink:light-dark(#0b1f33,#eaf3fa);--soft:light-dark(#4a5f73,#a9bccc);--fjord:light-dark(#0d3b5c,#9cc8e8);--line:light-dark(#d6e3ee,#1f3c58);--red:#d00c33}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07182a);--ink:light-dark(#0b1f33,#eaf3fa);--soft:light-dark(#4a5f73,#a9bccc);--fjord:light-dark(#0d3b5c,#9cc8e8);--line:light-dark(#d6e3ee,#1f3c58);--red:#d00c33;--link:light-dark(var(--red),#ff5a73)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,7 +33,7 @@ h2{font-size:21px;font-weight:600;color:var(--fjord);margin:36px 0 8px}
 p,li{color:var(--ink)}
 .meta{color:var(--soft);margin:0 0 24px}
 .note{color:var(--soft);font-size:15px;margin:-8px 0 24px;padding:8px 14px;border-left:3px solid var(--fjord)}
-a{color:var(--red)}
+a{color:var(--link)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600}
