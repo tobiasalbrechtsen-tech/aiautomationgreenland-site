@@ -163,6 +163,16 @@ nav .btn{min-height:44px;padding:0 18px}
 .hot .price{border-color:var(--line)}
 .price small{display:block;font:400 14px Inter,sans-serif;color:#9fc0d6;margin-top:4px}
 .hot .price small{color:var(--soft)}
+.tiers{margin:auto 0 0;padding-top:14px;border-top:1px solid rgba(143,208,238,.25);display:grid;gap:14px}
+.hot .tiers{border-color:var(--line)}
+.tiers>div+div{padding-top:14px;border-top:1px dashed rgba(143,208,238,.25)}
+.hot .tiers>div+div{border-top-color:var(--line)}
+.tiers dt{font-size:14px;font-weight:600;color:#9fc0d6;overflow-wrap:anywhere}
+.hot .tiers dt{color:var(--soft)}
+.tiers dd{margin:4px 0 0;font:800 24px Archivo,sans-serif;letter-spacing:-.01em;color:#fff}
+.hot .tiers dd{color:var(--ink)}
+.tiers small{display:block;font:400 14px Inter,sans-serif;color:#9fc0d6;margin-top:4px}
+.hot .tiers small{color:var(--soft)}
 .vat{margin-top:22px;font-size:14px;color:#9fc0d6}
 /* tools */
 .tools{background:var(--ice)}
@@ -224,7 +234,7 @@ footer a{color:#fff}
 @media(max-width:600px){.pgrid,.proc,.cmp,.r2{grid-template-columns:minmax(0,1fr)}.proc li::after{display:none}.scene{height:auto;background:#082238;border-radius:22px 22px 0 0}.scene>svg{position:relative;display:block;height:250px}.chat{position:relative;right:auto;bottom:auto;width:auto;margin:-40px 14px 14px}nav{gap:10px}.logo b{font-size:15px}.logo svg{width:34px;height:34px}nav .btn{display:none}.fab{display:inline-flex}footer{padding-bottom:88px}.stage{min-height:0}}
 .kbar{display:block;background:var(--red);color:#fff;text-align:center;padding:9px 16px;font-size:15px;font-weight:600;text-decoration:none}.kbar:hover{background:#b00a2b}.kbar span{text-decoration:underline;margin-left:6px}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "AI Automation Greenland", "sameAs": ["https://www.facebook.com/aiautomationgreenland"], "description": "AI-løsninger til små og mellemstore virksomheder i Grønland og Danmark: chatbots, automatisering af mails og fakturaer, rapporter, interne AI-assistenter og rådgivning.", "founder": {"@type": "Person", "name": "Tobias Albrechtsen", "jobTitle": "Stifter og AI-konsulent"}, "email": "kontakt@aiautomationgreenland.dk", "telephone": "+4591420766", "vatID": "DK45906922", "address": {"@type": "PostalAddress", "streetAddress": "Roald Amundsensvej 49, 1.", "postalCode": "9210", "addressLocality": "Aalborg SØ", "addressCountry": "DK"}, "areaServed": [{"@type": "Country", "name": "Grønland"}, {"@type": "Country", "name": "Danmark"}], "knowsAbout": ["AI-chatbots", "n8n", "Microsoft Copilot Studio", "Automatisering", "AI-agenter"], "priceRange": "Fra 4.900 kr.", "makesOffer": [{"@type": "Offer", "name": "AI-chatbot med mødebooking", "price": "6900", "priceCurrency": "DKK"}, {"@type": "Offer", "name": "Automatisering af arbejdsgange", "price": "4900", "priceCurrency": "DKK"}, {"@type": "Offer", "name": "AI-gennemgang og workshops", "price": "4995", "priceCurrency": "DKK"}], "url": "https://aiautomationgreenland.dk/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvad koster en chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "En chatbot starter ved 6.900 kr. i opsætning og 595 kr. om måneden for drift og AI-forbrug. Med booking i kalenderen er prisen 12.900 kr. og 995 kr. om måneden."}}, {"@type": "Question", "name": "Hvor bliver vores data af?", "acceptedAnswer": {"@type": "Answer", "text": "Vi laver en databehandleraftale med jer og holder data inden for EU, hvor det er muligt. I ejer selv jeres data og samtaler."}}, {"@type": "Question", "name": "Skal vi skifte vores systemer ud?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Vi bygger oven på det, I allerede bruger, fx hjemmeside, kalender, Microsoft 365 eller Google."}}, {"@type": "Question", "name": "Hvad sker der, hvis chatbotten ikke kan svare?", "acceptedAnswer": {"@type": "Answer", "text": "Så sender den spørgsmålet videre til jer med kundens kontaktoplysninger, så I kan svare personligt."}}, {"@type": "Question", "name": "Kan chatbotten tale flere sprog?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Den kan svare på dansk, engelsk og andre sprog, så turister og udenlandske kunder også får svar."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "AI Automation Greenland", "sameAs": ["https://www.facebook.com/aiautomationgreenland"], "description": "AI-løsninger til små og mellemstore virksomheder i Grønland og Danmark: chatbots, automatisering af mails og fakturaer, rapporter, interne AI-assistenter og rådgivning.", "founder": {"@type": "Person", "name": "Tobias Albrechtsen", "jobTitle": "Stifter og AI-konsulent"}, "email": "kontakt@aiautomationgreenland.dk", "telephone": "+4591420766", "vatID": "DK45906922", "address": {"@type": "PostalAddress", "streetAddress": "Roald Amundsensvej 49, 1.", "postalCode": "9210", "addressLocality": "Aalborg SØ", "addressCountry": "DK"}, "areaServed": [{"@type": "Country", "name": "Grønland"}, {"@type": "Country", "name": "Danmark"}], "knowsAbout": ["AI-chatbots", "n8n", "Microsoft Copilot Studio", "Automatisering", "AI-agenter"], "priceRange": "Fra 4.900 kr.", "makesOffer": [{"@type": "Offer", "name": "AI-chatbot – Basis", "price": "6900", "priceCurrency": "DKK"}, {"@type": "Offer", "name": "AI-chatbot – Udvidet med booking og integrationer", "price": "12900", "priceCurrency": "DKK"}, {"@type": "Offer", "name": "Automatisering af arbejdsgange", "price": "4900", "priceCurrency": "DKK"}, {"@type": "Offer", "name": "AI-gennemgang og workshops", "price": "4995", "priceCurrency": "DKK"}], "url": "https://aiautomationgreenland.dk/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvad koster en chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "En chatbot starter ved 6.900 kr. i opsætning og 595 kr. om måneden for drift og AI-forbrug. Med booking i kalenderen er prisen 12.900 kr. og 995 kr. om måneden."}}, {"@type": "Question", "name": "Hvor bliver vores data af?", "acceptedAnswer": {"@type": "Answer", "text": "Vi laver en databehandleraftale med jer og holder data inden for EU, hvor det er muligt. I ejer selv jeres data og samtaler."}}, {"@type": "Question", "name": "Skal vi skifte vores systemer ud?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Vi bygger oven på det, I allerede bruger, fx hjemmeside, kalender, Microsoft 365 eller Google."}}, {"@type": "Question", "name": "Hvad sker der, hvis chatbotten ikke kan svare?", "acceptedAnswer": {"@type": "Answer", "text": "Så sender den spørgsmålet videre til jer med kundens kontaktoplysninger, så I kan svare personligt."}}, {"@type": "Question", "name": "Kan chatbotten tale flere sprog?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Den kan svare på dansk, engelsk og andre sprog, så turister og udenlandske kunder også får svar."}}]}]</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -353,10 +363,13 @@ footer a{color:#fff}
 <div class="svc">
 <article class="hot">
 <span class="badge">Mest populær</span>
-<h3>AI-chatbot med mødebooking</h3>
-<p>En chatbot på jeres hjemmeside og Facebook, der kender jeres forretning, svarer døgnet rundt og booker møder i kalenderen.</p>
+<h3>AI-chatbot</h3>
+<p>En chatbot på jeres hjemmeside og Facebook, der kender jeres forretning og svarer døgnet rundt. Vil I have, at den også booker møder eller kobles til jeres egne systemer, kan det lægges oven i.</p>
 <ul><li>Trænet på jeres egne tekster og priser</li><li>Svarer på dansk, engelsk og flere sprog</li><li>Sender svære spørgsmål videre til jer</li></ul>
-<p class="price">Fra 6.900 kr.<small>+ drift fra 595 kr./md.</small></p>
+<dl class="tiers">
+<div><dt>Basis</dt><dd>Fra 6.900 kr.<small>+ drift fra 595 kr./md.</small></dd></div>
+<div><dt>Udvidet med booking og integrationer</dt><dd>Fra 12.900 kr.<small>+ drift fra 995 kr./md.</small></dd></div>
+</dl>
 </article>
 <article>
 <h3>Automatisering af arbejdsgange</h3>
