@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://aiautomationgreenland.dk/privatliv.html">
 <title>Privatlivspolitik</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE formal, calm: a well-set legal page
    IDEA a printed policy leaflet from the same company
    PICTURE none, the text is the content
    COLOUR white, ink, fjord blue headings, Greenland red links
-   TYPE Sora headings + Inter text
+   TYPE Archivo headings + Inter text
    LAYOUT one readable column, max 70 characters */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07182a);--ink:light-dark(#0b1f33,#eaf3fa);--soft:light-dark(#4a5f73,#a9bccc);--fjord:light-dark(#0d3b5c,#9cc8e8);--line:light-dark(#d6e3ee,#1f3c58);--red:#d00c33}
 :root[data-theme=light]{color-scheme:light}
@@ -21,11 +21,11 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 header{border-bottom:1px solid var(--line);padding:16px max(5vw,16px)}
-header a{font-family:Sora,sans-serif;font-weight:700;text-decoration:none;color:var(--ink)}
+header a{font-family:Archivo,sans-serif;font-weight:800;text-decoration:none;color:var(--ink)}
 main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
-h1,h2{font-family:Sora,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,44px);margin:0 0 8px}
-h2{font-size:21px;color:var(--fjord);margin:36px 0 8px}
+h1,h2{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,44px);font-weight:800;margin:0 0 8px}
+h2{font-size:21px;font-weight:600;color:var(--fjord);margin:36px 0 8px}
 p,li{color:var(--ink)}
 .meta{color:var(--soft);margin:0 0 24px}
 a{color:var(--red)}
