@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}
 h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
@@ -139,7 +139,7 @@ nav .btn{min-height:44px;padding:0 18px}
 .row:last-child{border:0}
 .row span:first-child{color:var(--soft)}
 .tag{background:#ffe1e7;color:#a10a28;border-radius:999px;padding:2px 10px;font-weight:600;font-size:13px;white-space:nowrap}
-.row>.tag{flex-shrink:0;max-width:55%;white-space:normal;text-align:right}
+.row>.tag{flex-shrink:0;max-width:55%;white-space:normal;text-align:right;border-radius:12px}
 .dots{display:flex;gap:6px}
 .dots i{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
 .dots i.on{background:var(--red)}
@@ -244,7 +244,7 @@ footer a{color:#fff}
 @media(max-width:600px){.pains{grid-template-columns:minmax(0,1fr)}}
 .kbar{display:block;background:var(--red);color:#fff;text-align:center;padding:9px 16px;font-size:15px;font-weight:600;text-decoration:none}.kbar:hover{background:#b00a2b}.kbar span{text-decoration:underline;margin-left:6px}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "AI til fiskeri og maritim drift", "description": "AI-assistenter til fiskeri, rederier og maritim drift i Grønland og Danmark. Svar fra jeres egne manualer med kildehenvisning, styr på vedligehold og dokumentation klar til syn.", "url": "https://aiautomationgreenland.dk/maritim.html", "areaServed": ["Grønland", "Danmark"], "provider": {"@id": "https://aiautomationgreenland.dk/#org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kan AI'en finde på svar, der ikke står i manualen?", "acceptedAnswer": {"@type": "Answer", "text": "Assistenten er bygget til kun at svare ud fra jeres egne dokumenter og viser altid kilden. Findes svaret ikke, siger den det i stedet for at gætte."}}, {"@type": "Question", "name": "Hvad med dårlig forbindelse til søs?", "acceptedAnswer": {"@type": "Answer", "text": "Assistenten kræver internet, fx via satellit. Vi kan samtidig samle de vigtigste procedurer i en mappe, der virker uden forbindelse."}}, {"@type": "Question", "name": "Erstatter den vores procedurer?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Ved risikabelt arbejde henviser den altid til jeres godkendte procedure. Den gør det hurtigere at finde den rigtige."}}, {"@type": "Question", "name": "Hvem kan se vores dokumenter?", "acceptedAnswer": {"@type": "Answer", "text": "Kun dem, I giver adgang. Vi laver en databehandleraftale, og data holdes inden for EU, hvor det er muligt."}}, {"@type": "Question", "name": "Hvilke systemer kan I koble på?", "acceptedAnswer": {"@type": "Answer", "text": "De fleste: SharePoint, Teams, delte drev, vedligeholdelsessystemer og mail. Det gennemgår vi på den gratis snak."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Forside", "item": "https://aiautomationgreenland.dk/"}, {"@type": "ListItem", "position": 2, "name": "Maritim", "item": "https://aiautomationgreenland.dk/maritim.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "AI til fiskeri og maritim drift", "description": "AI-assistenter til fiskeri, rederier og maritim drift i Grønland og Danmark. Svar fra jeres egne manualer med kildehenvisning, styr på vedligehold og dokumentation klar til syn.", "url": "https://aiautomationgreenland.dk/maritim.html", "areaServed": ["Grønland", "Danmark"], "provider": {"@type": "ProfessionalService", "@id": "https://aiautomationgreenland.dk/#org", "name": "AI Automation Greenland", "url": "https://aiautomationgreenland.dk/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kan AI'en finde på svar, der ikke står i manualen?", "acceptedAnswer": {"@type": "Answer", "text": "Assistenten er bygget til kun at svare ud fra jeres egne dokumenter og viser altid kilden. Findes svaret ikke, siger den det i stedet for at gætte."}}, {"@type": "Question", "name": "Hvad med dårlig forbindelse til søs?", "acceptedAnswer": {"@type": "Answer", "text": "Assistenten kræver internet, fx via satellit. Vi kan samtidig samle de vigtigste procedurer i en mappe, der virker uden forbindelse."}}, {"@type": "Question", "name": "Erstatter den vores procedurer?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Ved risikabelt arbejde henviser den altid til jeres godkendte procedure. Den gør det hurtigere at finde den rigtige."}}, {"@type": "Question", "name": "Hvem kan se vores dokumenter?", "acceptedAnswer": {"@type": "Answer", "text": "Kun dem, I giver adgang. Vi laver en databehandleraftale, og data holdes inden for EU, hvor det er muligt."}}, {"@type": "Question", "name": "Hvilke systemer kan I koble på?", "acceptedAnswer": {"@type": "Answer", "text": "De fleste: SharePoint, Teams, delte drev, vedligeholdelsessystemer og mail. Det gennemgår vi på den gratis snak."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Forside", "item": "https://aiautomationgreenland.dk/"}, {"@type": "ListItem", "position": 2, "name": "Maritim", "item": "https://aiautomationgreenland.dk/maritim.html"}]}]</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -339,7 +339,7 @@ footer a{color:#fff}
 <p><span>Telefon</span><a href="tel:+4591420766">+45 91 42 07 66</a></p>
 </div>
 </div>
-<form id="f" action="https://formspree.io/f/xgakrlqk" method="POST" novalidate aria-describedby="ok">
+<form id="f" action="https://formspree.io/f/xgakrlqk" method="POST" novalidate>
 <input type="hidden" name="_subject" value="Ny henvendelse fra hjemmesiden (maritim)">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="r2">
