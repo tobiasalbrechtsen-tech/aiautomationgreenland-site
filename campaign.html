@@ -231,7 +231,7 @@ footer a{color:#fff}
 /* mobilmenu */
 .menu{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(143,208,238,.4);border-radius:10px;color:var(--white);background:transparent;font:600 15px Inter,sans-serif;cursor:pointer}
 #mnav{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 100%);overflow-y:auto;background:var(--night);padding:8px max(5vw,16px) 24px;box-shadow:0 18px 30px rgba(0,0,0,.3);animation:mnav-in .18s ease-out}
-#mnav a:not(.btn){display:block;min-height:56px;line-height:56px;font:600 18px Inter,sans-serif;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(143,208,238,.2)}
+#mnav a:not(.btn){display:block;min-height:56px;font:600 18px/56px Inter,sans-serif;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(143,208,238,.2)}
 #mnav a[aria-current]:not(.btn){color:var(--glacier)}
 #mnav .btn{display:flex;width:100%;margin-top:20px}
 @keyframes mnav-in{from{opacity:0;transform:translateY(-6px)}}
@@ -333,9 +333,9 @@ footer a{color:#fff}
 <a class="logo" href="en.html"><svg aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>AI Automation</b><i>GREENLAND</i></span></a>
 <div class="links"><a href="en.html#flow">Solutions</a><a href="en.html#brancher">Industries</a><a href="en.html#ydelser">Pricing</a><a href="en.html#om">About</a><a href="demo-en.html">Try the demo</a></div>
 <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+<div id="mnav" hidden><a href="en.html#flow">Solutions</a><a href="en.html#brancher">Industries</a><a href="en.html#ydelser">Pricing</a><a href="en.html#om">About</a><a href="demo-en.html">Try the demo</a><a class="btn red" href="#kontakt">Book a place</a></div>
 <div class="lang"><a href="kampagne.html" lang="da" hreflang="da">DA</a><a href="campaign.html" lang="en" aria-current="page">EN</a></div>
 <a class="btn red" href="#kontakt">Book a place</a>
-<div id="mnav" hidden><a href="en.html#flow">Solutions</a><a href="en.html#brancher">Industries</a><a href="en.html#ydelser">Pricing</a><a href="en.html#om">About</a><a href="demo-en.html">Try the demo</a><a class="btn red" href="#kontakt">Book a place</a></div>
 </nav>
 </header>
 
