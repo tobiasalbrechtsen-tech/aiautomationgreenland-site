@@ -79,7 +79,7 @@ const META_PIXEL_ID = '';
     box.setAttribute('aria-labelledby', 'ag-cc-t');
     const b = document.createElement('b'); b.id = 'ag-cc-t'; b.textContent = T.title;
     const p = document.createElement('p'); p.textContent = T.text + ' ';
-    const a = document.createElement('a'); a.href = en ? 'privacy.html#cookies' : 'privatliv.html#cookies'; a.textContent = T.more; p.appendChild(a);
+    const a = document.createElement('a'); a.href = en ? '/privacy.html#cookies' : '/privatliv.html#cookies'; a.textContent = T.more; p.appendChild(a);
     const row = document.createElement('div'); row.className = 'row';
     const no = document.createElement('button'); no.type = 'button'; no.className = 'no'; no.textContent = T.reject;
     const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'yes'; yes.textContent = T.accept;
