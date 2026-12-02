@@ -209,6 +209,8 @@ textarea{min-height:110px;resize:vertical}
 .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .ok{display:none;background:var(--ice);border-radius:12px;padding:12px 14px;font-weight:500}
 .ok.show{display:block}
+.req{color:var(--red)}
+input[aria-invalid=true]{border-color:var(--red)}
 .direct{display:grid;gap:14px;margin-top:30px}
 .direct a{font-weight:600;font-size:19px;text-decoration:none;color:#fff;overflow-wrap:anywhere}
 .direct span{color:var(--glacier);font-size:14px;display:block}
@@ -336,17 +338,18 @@ footer a{color:#fff}
 <p><span>Telefon</span><a href="tel:+4591420766">+45 91 42 07 66</a></p>
 </div>
 </div>
-<form id="f" action="https://formspree.io/f/xgakrlqk" method="POST" novalidate>
+<form id="f" action="https://formspree.io/f/xgakrlqk" method="POST" novalidate aria-describedby="ok">
 <input type="hidden" name="_subject" value="Ny henvendelse fra hjemmesiden (maritim)">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="r2">
-<label for="navn">Navn<input id="navn" name="navn" autocomplete="name" required></label>
+<label for="navn"><span>Navn <span class="req" aria-hidden="true">*</span></span><input id="navn" name="navn" autocomplete="name" required></label>
 <label for="firma">Virksomhed<input id="firma" name="firma" autocomplete="organization"></label>
 </div>
-<label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+<label for="email"><span>E-mail <span class="req" aria-hidden="true">*</span></span><input id="email" name="email" type="email" autocomplete="email" required></label>
 <label for="emne">Hvad er I interesserede i?
 <select id="emne" name="emne"><option>AI-assistent til maritim drift</option><option>AI-chatbot</option><option>Automatisering af arbejdsgange</option><option>AI-gennemgang og workshops</option><option>Ved ikke endnu</option></select></label>
 <label for="besked">Hvad tager tid i jeres hverdag?<textarea id="besked" name="besked"></textarea></label>
+<p class="small">* skal udfyldes</p>
 <button class="btn red" type="submit">Send besked <span class="arrow">→</span></button>
 <p class="small">Vi bruger kun dine oplysninger til at svare dig. Læs vores <a href="privatliv.html">privatlivspolitik</a>.</p>
 <p class="ok" id="ok" role="status"></p>
@@ -388,8 +391,9 @@ if(!calm){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isInterse
 document.getElementById('yr').textContent=new Date().getFullYear();
 const FORM_ENDPOINT='https://formspree.io/f/xgakrlqk';
 const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('input',e=>{const x=e.target;if(x.getAttribute('aria-invalid')!=='true')return;const v=x.value.trim();if(x===f.navn?v:/^\S+@\S+\.\S+$/.test(v)){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}});
 f.addEventListener('submit',async e=>{e.preventDefault();const n=f.navn.value.trim(),m=f.email.value.trim();
-if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Udfyld venligst navn og en gyldig e-mail.';ok.classList.add('show');return}
+const bad=[];if(!n)bad.push(f.navn);if(!/^\S+@\S+\.\S+$/.test(m))bad.push(f.email);[f.navn,f.email].forEach(x=>{if(bad.includes(x)){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','ok')}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}});if(bad.length){ok.textContent='Udfyld venligst navn og en gyldig e-mail.';ok.classList.add('show');bad[0].focus();return}
 if(!FORM_ENDPOINT){ok.textContent=`Tak, ${n}. Formularen er en forhåndsvisning og sender ikke endnu. Den kobles til vores mail, når siden går live.`;ok.classList.add('show');return}
 const btn=f.querySelector('button[type=submit]');btn.disabled=true;ok.textContent='Sender …';ok.classList.add('show');
 try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
