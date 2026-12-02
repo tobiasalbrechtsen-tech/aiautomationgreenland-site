@@ -128,9 +128,9 @@ nav .btn{min-height:44px;padding:0 18px}
 .steps .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ice);font:800 17px Archivo,sans-serif;color:var(--night)}
 .steps b{display:block;font-size:17px}
 .steps small{color:var(--soft);font-size:14px}
-.steps button[aria-selected=true]{border-color:var(--night);background:var(--night);color:#fff}
-.steps button[aria-selected=true] small{color:#cfe3f1}
-.steps button[aria-selected=true] .n{background:var(--red);color:#fff}
+.steps button[aria-current=step]{border-color:var(--night);background:var(--night);color:#fff}
+.steps button[aria-current=step] small{color:#cfe3f1}
+.steps button[aria-current=step] .n{background:var(--red);color:#fff}
 .stage{background:var(--night);border-radius:28px;padding:clamp(20px,3vw,36px);color:#fff;min-height:380px;display:grid;align-content:center;gap:18px}
 .stage .cap{color:var(--glacier);font-weight:600;font-size:15px}
 .stage .title{font:800 clamp(24px,2.6vw,32px)/1.1 Archivo,sans-serif;letter-spacing:-.02em}
@@ -299,7 +299,7 @@ footer a{color:#fff}
 <p class="lead" style="margin-top:16px;color:var(--soft)">To eksempler: et spørgsmål fra maskinrummet, der besvares ud fra manualen, og et syn, der forberedes automatisk.</p>
 <div class="scen" id="scen" role="tablist" aria-label="Vælg et eksempel"></div>
 <div class="grid">
-<ol class="steps" role="tablist" aria-label="Trin i eksemplet" id="steps"></ol>
+<ol class="steps" aria-label="Trin i eksemplet" id="steps"></ol>
 <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
 </div>
 <p class="small" style="margin-top:18px">Eksempler på forløb. Navne, tal og tider er fiktive.</p>
@@ -369,14 +369,15 @@ const SC=[{"name": "Intern viden", "stack": ["SharePoint eller Drev", "Manualer"
 
 const tabsEl=document.getElementById('scen'),ol=document.getElementById('steps'),st=document.getElementById('stage');
 let sc=0,cur=0,timer=null;
-tabsEl.innerHTML=SC.map((s,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-s="${i}">${s.name}</button>`).join('');
-const renderSteps=()=>{ol.innerHTML=SC[sc].steps.map((x,i)=>`<li><button role="tab" id="tab${i}" aria-controls="stage" aria-selected="${i===0}"><span class="n">${i+1}</span><span><b>${x.t}</b><small>${x.d}</small></span></button></li>`).join('')};
+tabsEl.innerHTML=SC.map((s,i)=>`<button type="button" role="tab" id="scen${i}" aria-controls="stage" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-s="${i}">${s.name}</button>`).join('');
+const renderSteps=()=>{ol.innerHTML=SC[sc].steps.map((x,i)=>`<li><button type="button" id="tab${i}" aria-controls="stage"${i===0?' aria-current="step"':''}><span class="n">${i+1}</span><span><b>${x.t}</b><small>${x.d}</small></span></button></li>`).join('')};
 const show=i=>{cur=i;const steps=SC[sc].steps,x=steps[i];
-ol.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ol.querySelectorAll('button').forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
 st.innerHTML=`<p class="cap">${x.cap}</p><p class="title">${x.title}</p>${x.body}<div><p class="stack-l">Systemer i spil</p><div class="stack">${SC[sc].stack.map(t=>`<span>${t}</span>`).join('')}</div></div><div class="dots">${steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;};
-const pick=s=>{sc=s;tabsEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===s));renderSteps();show(0)};
+const pick=s=>{sc=s;tabsEl.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===s);b.tabIndex=j===s?0:-1});st.setAttribute('aria-labelledby','scen'+s);renderSteps();show(0)};
 const stop=()=>{clearInterval(timer);timer=null};
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();pick(+b.dataset.s)});
+tabsEl.addEventListener('keydown',e=>{const n=SC.length,K={ArrowRight:(sc+1)%n,ArrowLeft:(sc+n-1)%n,Home:0,End:n-1},k=K[e.key];if(k===undefined)return;e.preventDefault();stop();pick(k);document.getElementById('scen'+k).focus()});
 ol.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();show(+b.id.slice(3))});
 ol.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();stop();const n=SC[sc].steps.length,k=(cur+(e.key==='ArrowDown'?1:n-1))%n;show(k);document.getElementById('tab'+k).focus()});
 pick(0);
