@@ -262,6 +262,7 @@ footer a{color:#fff}
 .kprice th{background:var(--ice);font-weight:600}
 .kprice td b{font-family:Archivo,sans-serif}
 .kscroll{overflow-x:auto}
+.kscroll:focus-visible{outline:3px solid var(--glacier);outline-offset:3px}
 .kways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
 .kways article{border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .kways article:first-child{background:#fff;color:var(--ink)}
@@ -371,7 +372,7 @@ footer a{color:#fff}
 <div class="wrap">
 <h2>Hvad det koster pr. måned</h2>
 <p class="lead" style="margin-top:14px;color:var(--soft)">En AI-chatbot koster 0 kr. i tre måneder, derefter 1.170 kr. om måneden i et år og så 595 kr. om måneden.</p>
-<div class="kscroll">
+<div class="kscroll" tabindex="0" role="region" aria-label="Pristabel: hvad det koster pr. måned">
 <table class="kprice">
 <thead><tr><th>Løsning</th><th>Måned 1–3</th><th>Måned 4–15</th><th>Fra måned 16</th></tr></thead>
 <tbody>
