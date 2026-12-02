@@ -8,7 +8,7 @@
    TYPE Archivo 800 display + Inter text
    LAYOUT laptop: title band over a full-width scene, then alternating colour bands; phone: title, scene, buttons, stacked bands */
 /* grundlag: farver, typografi, knapper */
-:root{color-scheme:light;--night:#0a2a43;--deep:#061b2e;--ice:#eaf5fb;--glacier:#8fd0ee;--red:#d00c33;--ink:#0b1f33;--soft:#4a5f73;--line:#d3e4ef;--white:#fff}
+:root{color-scheme:light;--night:#0a2a43;--deep:#061b2e;--ice:#eaf5fb;--glacier:#8fd0ee;--red:#d00c33;--ink:#0b1f33;--soft:#4a5f73;--line:#d3e4ef;--white:#fff;--focus:#0a2a43}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -25,7 +25,12 @@ a{color:inherit}
 .btn.red{background:var(--red);color:#fff}
 .btn.red:hover{background:#b00a2b}
 .btn.line{border-color:currentColor;color:inherit;background:transparent}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--glacier);outline-offset:3px}
+/* fokusramme: --focus følger fladen – mørkeblå på lyse, isblå på mørke, hvid på røde */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header,.hero,.khero,.ihero,.dhero,.dband,.svc-band,.contact,footer,.offer,.stage,.ag-cc{--focus:#8fd0ee}
+form,.svc article.hot,.kways article:first-child,.dchat,.dpanel,.card{--focus:#0a2a43}
+.kbar,.promise,.kseason{--focus:#fff}
+.kbar:focus-visible{outline-offset:-6px}
 .arrow{transition:transform .2s}
 .btn:hover .arrow{transform:translateX(4px)}
 /* nav */

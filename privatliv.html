@@ -19,7 +19,7 @@
    COLOUR white, ink, fjord blue headings, Greenland red links
    TYPE Archivo headings + Inter text
    LAYOUT one readable column, max 70 characters */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07182a);--ink:light-dark(#0b1f33,#eaf3fa);--soft:light-dark(#4a5f73,#a9bccc);--fjord:light-dark(#0d3b5c,#9cc8e8);--line:light-dark(#d6e3ee,#1f3c58);--red:#d00c33;--link:light-dark(var(--red),#ff5a73)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07182a);--ink:light-dark(#0b1f33,#eaf3fa);--soft:light-dark(#4a5f73,#a9bccc);--fjord:light-dark(#0d3b5c,#9cc8e8);--line:light-dark(#d6e3ee,#1f3c58);--red:#d00c33;--link:light-dark(var(--red),#ff5a73);--focus:light-dark(#0a2a43,#8fd0ee)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,6 +39,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-weight:600}
 .scroll{overflow-x:auto}
 footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ag-cc{--focus:#8fd0ee}
 </style>
 </head>
 <body>
