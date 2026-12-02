@@ -217,6 +217,17 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 footer a{color:#fff}
 .soc{display:inline-flex;gap:8px}.soc a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(143,208,238,.15);color:#fff}.soc a:hover{background:var(--red)}.soc svg{width:20px;height:20px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;background:var(--red);color:#fff;border-radius:999px;padding:0 20px;min-height:54px;align-items:center;gap:8px;font-weight:600;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+/* mobilmenu */
+.menu{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(143,208,238,.4);border-radius:10px;color:var(--white);background:transparent;font:600 15px Inter,sans-serif;cursor:pointer}
+#mnav{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 100%);overflow-y:auto;background:var(--night);padding:8px max(5vw,16px) 24px;box-shadow:0 18px 30px rgba(0,0,0,.3);animation:mnav-in .18s ease-out}
+#mnav a:not(.btn){display:block;min-height:56px;line-height:56px;font:600 18px Inter,sans-serif;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(143,208,238,.2)}
+#mnav a[aria-current]:not(.btn){color:var(--glacier)}
+#mnav .btn{display:flex;width:100%;margin-top:20px}
+@keyframes mnav-in{from{opacity:0;transform:translateY(-6px)}}
+.links a,nav .btn{white-space:nowrap}
+@media(max-width:1080px){.links{display:none}.menu{display:inline-flex}nav{gap:10px}}
+@media(min-width:1081px){#mnav{display:none}}
+@media(prefers-reduced-motion:reduce){#mnav{animation:none}}
 @media(prefers-reduced-motion:reduce){.aurora,.late{animation:none;opacity:1}html{scroll-behavior:auto}.arrow{transition:none}}
 @media(max-width:980px){.svc{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.proc li:nth-child(2)::after{display:none}}
 @media(max-width:820px){.hero .top,.two,.flow .grid{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.links{display:none}}
@@ -302,8 +313,10 @@ footer a{color:#fff}
 <nav aria-label="Main menu">
 <a class="logo" href="en.html"><svg aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>AI Automation</b><i>GREENLAND</i></span></a>
 <div class="links"><a href="en.html#flow">Solutions</a><a href="en.html#brancher">Industries</a><a href="en.html#ydelser">Pricing</a><a href="demo-en.html" aria-current="page">Try the demo</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
 <div class="lang"><a href="demo.html" lang="da" hreflang="da">DA</a><a href="demo-en.html" lang="en" aria-current="page">EN</a></div>
 <a class="btn red" href="en.html#kontakt">Book a meeting</a>
+<div id="mnav" hidden><a href="en.html#flow">Solutions</a><a href="en.html#brancher">Industries</a><a href="en.html#ydelser">Pricing</a><a href="demo-en.html" aria-current="page">Try the demo</a><a class="btn red" href="en.html#kontakt">Book a meeting</a></div>
 </nav>
 </header>
 
@@ -400,6 +413,7 @@ choose(DEMOS.some(d=>d.id===location.hash.slice(1))?location.hash.slice(1):'turi
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
+<script src="nav.js" defer></script>
 <script src="cookies.js" defer></script>
 <script type="module" src="chat.js"></script>
 </body>
