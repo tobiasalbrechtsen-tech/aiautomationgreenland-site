@@ -4,7 +4,7 @@
 const CHAT_WEBHOOK = 'https://n8n.aiautomationgreenland.dk/webhook/f9127dd0-c37a-4251-b4fa-6fb72249a5db/chat';
 // Testlås: false = chatten vises kun for testere, der åbner siden med ?chattest=1.
 // true = chatten vises for alle (kræver founderens "læg det live" og opdateret privatlivspolitik).
-const CHAT_LIVE = false;
+const CHAT_LIVE = true;
 const CHAT_TEST = new URLSearchParams(location.search).get('chattest') === '1';
 
 if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
