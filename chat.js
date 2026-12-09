@@ -1,7 +1,7 @@
 // AI-chatbot på hjemmesiden (n8n).
 // Indsæt jeres n8n "Production URL" fra noden "Chat fra hjemmesiden" mellem anførselstegnene.
 // Så længe den er tom, vises der ingen chat, og siden virker som før.
-const CHAT_WEBHOOK = '';
+const CHAT_WEBHOOK = 'https://n8n.aiautomationgreenland.dk/webhook/f9127dd0-c37a-4251-b4fa-6fb72249a5db/chat';
 // Testlås: false = chatten vises kun for testere, der åbner siden med ?chattest=1.
 // true = chatten vises for alle (kræver founderens "læg det live" og opdateret privatlivspolitik).
 const CHAT_LIVE = false;
