@@ -275,3 +275,17 @@ footer a{color:#fff}
 @media(max-width:600px){.svc-5{grid-template-columns:minmax(0,1fr)}}
 /* kampagnebånd øverst på siden */
 .kbar{display:block;background:var(--red);color:#fff;text-align:center;padding:9px 16px;font-size:15px;font-weight:600;text-decoration:none}.kbar:hover{background:#b00a2b}.kbar span{text-decoration:underline;margin-left:6px}
+/* workshopsiden: fem trin, program-tabel og praktiske oplysninger */
+.lead.sub{margin-top:var(--s4);color:var(--soft)}
+.wice{background:var(--ice)}
+.proc.p5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.prog{width:100%;border-collapse:collapse}
+.prog th,.prog td{text-align:left;vertical-align:top;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid var(--line)}
+.prog thead th{font-size:14px;font-weight:600;color:var(--soft)}
+.prog tbody th{font-weight:600;white-space:nowrap;width:6.5em}
+.wdl{margin:0;border-top:1px solid var(--line)}
+.wdl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.wdl dt{font-weight:600}
+.wdl dd{margin:0;color:var(--soft)}
+@media(max-width:980px){.proc.p5 li:nth-child(4)::after{display:none}}
+@media(max-width:600px){.proc.p5{grid-template-columns:minmax(0,1fr)}.wdl>div{grid-template-columns:minmax(0,1fr);gap:var(--s1)}}
