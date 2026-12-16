@@ -114,3 +114,21 @@ const META_PIXEL_ID = '';
   if (v && v.marketing) loadPixel();
   else if (!v) show();
 })();
+
+/* Besøgsstatistik (Umami): før et besøg sendes, fjernes alt i linket undtagen
+   utm-kampagnemærker (fx fbclid og gclid), og den henvisende sides "?…" fjernes. */
+window.aiagStats = function (type, p) {
+  var clean = function (s, keepUtm) {
+    try {
+      var u = new URL(s, location.href);
+      Array.from(u.searchParams.keys()).forEach(function (k) {
+        if (!(keepUtm && /^utm_(source|medium|campaign|content|term)$/.test(k))) u.searchParams.delete(k);
+      });
+      u.hash = '';
+      return u.toString();
+    } catch (e) { return String(s).split(/[?#]/)[0]; }
+  };
+  if (p && p.url) p.url = clean(p.url, true);
+  if (p && p.referrer) p.referrer = clean(p.referrer, false);
+  return p;
+};
