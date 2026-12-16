@@ -16,7 +16,7 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
   const theme = document.createElement('style');
   // Udseende "Udkast A · Nat" (valgt af founderen 17. december 2026). Kun brandfarver fra /brand/tokens.json.
   const note = en ? "Please don't share personal information in the chat." : 'Skriv ikke personoplysninger i chatten.';
-  theme.textContent = `:root{--chat--font-family:Inter,system-ui,sans-serif;--chat--window--z-index:40;--chat--window--width:380px;--chat--window--height:560px;--chat--window--border:none;--chat--window--border-radius:14px;
+  theme.textContent = `:root{--chat--font-family:Inter,system-ui,sans-serif;--chat--window--z-index:40;--chat--window--width:380px;--chat--window--height:560px;--chat--window--border:1px solid #6f8aa0;--chat--window--border-radius:14px;
 --chat--color--primary:#d00c33;--chat--color--primary-shade-50:#b00a2b;--chat--color--secondary:#0a2a43;--chat--color-dark:#0a2a43;
 --chat--header--background:#0a2a43;--chat--header--color:#fff;--chat--header--padding:14px 16px;--chat--heading--font-size:15px;--chat--subtitle--font-size:13px;--chat--subtitle--line-height:1.35;
 --chat--body--background:#fff;--chat--message--font-size:14px;--chat--message--padding:10px 13px;--chat--message-line-height:1.45;
@@ -27,7 +27,7 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
 --chat--input--background:#f4f8fb;--chat--input--border-radius:10px;--chat--input--font-size:14px;--chat--input--text-color:#0a2a43;
 --chat--input--send--button--background:#d00c33;--chat--input--send--button--color:#fff;--chat--input--send--button--background-hover:#b00a2b;--chat--input--send--button--color-hover:#fff;--chat--input--button--border-radius:10px;
 --chat--toggle--background:#d00c33;--chat--toggle--hover--background:#b00a2b;--chat--toggle--active--background:#b00a2b;--chat--toggle--color:#fff;--chat--toggle--border-radius:50%}
-.chat-window-wrapper .chat-window{box-shadow:0 18px 40px rgba(6,27,46,.28);background:#fff}
+.chat-window-wrapper .chat-window{box-shadow:0 4px 10px rgba(6,27,46,.16),0 22px 48px rgba(6,27,46,.38);background:#fff}
 .chat-window-wrapper .chat-header{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center}
 .chat-window-wrapper .chat-header::before{content:"AI";grid-row:1 / span 2;width:34px;height:34px;border-radius:50%;background:#8fd0ee;color:#0a2a43;display:grid;place-items:center;font:600 13px Inter,system-ui,sans-serif}
 .chat-window-wrapper .chat-header h1{margin:0;font-weight:600;line-height:1.25}
