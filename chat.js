@@ -25,8 +25,8 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
       showWelcomeScreen: false,
       defaultLanguage: 'en',
       initialMessages: en
-        ? ['Hi! I am the AI assistant for AI Automation Greenland.', 'What takes up time in your business?']
-        : ['Hej! Jeg er AI-assistenten for AI Automation Greenland.', 'Hvad tager tid i jeres hverdag?'],
+        ? ['Hi! I am the AI assistant for AI Automation Greenland.', 'Please do not share personal information such as names, email addresses or phone numbers in this chat.', 'What takes up time in your business?']
+        : ['Hej! Jeg er AI-assistenten for AI Automation Greenland.', 'Skriv venligst ikke personoplysninger som navne, mailadresser eller telefonnumre her i chatten.', 'Hvad tager tid i jeres hverdag?'],
       i18n: {
         en: en
           ? { title: 'AI Automation Greenland', subtitle: 'AI assistant · answers right away', footer: '', getStarted: 'New conversation', inputPlaceholder: 'Write a message …', closeButtonTooltip: 'Close' }
