@@ -32,3 +32,17 @@ if(k)new IntersectionObserver(([e])=>{atK=e.isIntersecting;upd()}).observe(k);
 }
 }
 }
+
+// Kilde på henvendelser (godkendt af founderen december 2026): formularerne sender skjult med,
+// hvilken side de er udfyldt på, og evt. utm_source/utm_campaign fra det link, den besøgende kom ind via.
+// Kun disse tre felter; ingen klik-ID'er, ingen IP. UTM huskes i fanen (sessionStorage), så den følger med til formularen.
+{
+const clean=v=>(v||'').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60);
+const q=new URLSearchParams(location.search);let utm={source:clean(q.get('utm_source')),campaign:clean(q.get('utm_campaign'))};
+try{if(utm.source||utm.campaign)sessionStorage.setItem('aiagUtm',JSON.stringify(utm));else utm=JSON.parse(sessionStorage.getItem('aiagUtm')||'{}')}catch(e){}
+const side=location.pathname.replace(/^\/+/,'').replace(/\.html$/,'')||'index';
+document.querySelectorAll('form[action*="formspree.io"]').forEach(f=>{
+const add=(n,v)=>{if(!v)return;let i=f.querySelector(`input[name="${n}"]`);if(!i){i=document.createElement('input');i.type='hidden';i.name=n;f.appendChild(i)}i.value=v};
+add('kilde_side',side);add('utm_source',clean(utm.source));add('utm_campaign',clean(utm.campaign));
+});
+}
