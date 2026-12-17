@@ -37,7 +37,8 @@ if(k)new IntersectionObserver(([e])=>{atK=e.isIntersecting;upd()}).observe(k);
 // hvilken side de er udfyldt på, og evt. utm_source/utm_campaign fra det link, den besøgende kom ind via.
 // Kun disse tre felter; ingen klik-ID'er, ingen IP. UTM huskes i fanen (sessionStorage), så den følger med til formularen.
 {
-const clean=v=>(v||'').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60);
+// Samme format som CRM'ets Post.utm_campaign: kun a-z, 0-9 og _ (punktum og bindestreg bliver til _).
+const clean=v=>(v||'').toLowerCase().replace(/[.\s-]+/g,'_').replace(/[^a-z0-9_]/g,'').slice(0,60);
 const q=new URLSearchParams(location.search);let utm={source:clean(q.get('utm_source')),campaign:clean(q.get('utm_campaign'))};
 try{if(utm.source||utm.campaign)sessionStorage.setItem('aiagUtm',JSON.stringify(utm));else utm=JSON.parse(sessionStorage.getItem('aiagUtm')||'{}')}catch(e){}
 const side=location.pathname.replace(/^\/+/,'').replace(/\.html$/,'')||'index';
