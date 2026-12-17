@@ -14,7 +14,7 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
   css.href = 'https://cdn.jsdelivr.net/npm/@n8n/chat@2.4.0/dist/style.css';
   document.head.appendChild(css);
   const theme = document.createElement('style');
-  // Udseende "Udkast A · Nat" (valgt af founderen 17. december 2026). Kun brandfarver fra /brand/tokens.json.
+  // Udseende "Udkast A · Nat" med logoet (retning 1, valgt af founderen december 2026). Kun brandfarver fra /brand/tokens.json.
   const note = en ? "Please don't share personal information in the chat." : 'Skriv ikke personoplysninger i chatten.';
   theme.textContent = `:root{--chat--font-family:Inter,system-ui,sans-serif;--chat--window--z-index:40;--chat--window--width:380px;--chat--window--height:560px;--chat--window--border:1px solid #6f8aa0;--chat--window--border-radius:14px;
 --chat--color--primary:#d00c33;--chat--color--primary-shade-50:#b00a2b;--chat--color--secondary:#0a2a43;--chat--color-dark:#0a2a43;
@@ -28,10 +28,13 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
 --chat--input--send--button--background:#d00c33;--chat--input--send--button--color:#fff;--chat--input--send--button--background-hover:#b00a2b;--chat--input--send--button--color-hover:#fff;--chat--input--button--border-radius:10px;
 --chat--toggle--background:#d00c33;--chat--toggle--hover--background:#b00a2b;--chat--toggle--active--background:#b00a2b;--chat--toggle--color:#fff;--chat--toggle--border-radius:50%}
 .chat-window-wrapper .chat-window{box-shadow:0 4px 10px rgba(6,27,46,.16),0 22px 48px rgba(6,27,46,.38);background:#fff}
-.chat-window-wrapper .chat-header{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center}
-.chat-window-wrapper .chat-header::before{content:"AI";grid-row:1 / span 2;width:34px;height:34px;border-radius:50%;background:#8fd0ee;color:#0a2a43;display:grid;place-items:center;font:600 13px Inter,system-ui,sans-serif}
+.chat-window-wrapper .chat-header{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+.chat-window-wrapper .chat-header::before{content:"";grid-row:1 / span 2;width:40px;height:40px;border-radius:50%;background:#fff url(/logo.svg) center/100% no-repeat;box-shadow:0 0 0 2px #fff}
 .chat-window-wrapper .chat-header h1{margin:0;font-weight:600;line-height:1.25}
-.chat-window-wrapper .chat-header p{margin:0;opacity:.85}
+.chat-window-wrapper .chat-header p{margin:0;opacity:.9;display:flex;align-items:center;gap:6px}
+.chat-window-wrapper .chat-header p::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#7fe3b8}
+.chat-window-wrapper .chat-window-toggle:has(path[d^="M12 3c5.5"]){background:#fff url(/logo.svg) center/100% no-repeat;border:3px solid #fff;box-shadow:0 4px 10px rgba(6,27,46,.18),0 10px 24px rgba(6,27,46,.28)}
+.chat-window-wrapper .chat-window-toggle:has(path[d^="M12 3c5.5"]) svg{visibility:hidden}
 .chat-window-wrapper .chat-message.chat-message-from-bot{border-radius:4px 14px 14px 14px}
 .chat-window-wrapper .chat-message.chat-message-from-user{border-radius:14px 4px 14px 14px}
 .chat-window-wrapper .chat-footer::before{content:"${note}";display:block;background:#f4f8fb;color:#4a6378;font-size:13px;line-height:1.4;padding:8px 14px}
