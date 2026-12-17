@@ -35,6 +35,9 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
 .chat-window-wrapper .chat-header p::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#7fe3b8}
 .chat-window-wrapper .chat-window-toggle:has(path[d^="M12 3c5.5"]){background:#fff url(/logo.svg) center/100% no-repeat;border:3px solid #fff;box-shadow:0 4px 10px rgba(6,27,46,.18),0 10px 24px rgba(6,27,46,.28)}
 .chat-window-wrapper .chat-window-toggle:has(path[d^="M12 3c5.5"]) svg{visibility:hidden}
+.chat-window-wrapper .chat-window-toggle{position:relative}
+.chat-window-wrapper .chat-window-toggle:has(path[d^="M12 3c5.5"])::after{content:"1";position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#d00c33;color:#fff;border:2px solid #fff;font:700 12px/18px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(6,27,46,.3)}
+html.aiag-chat-seen .chat-window-wrapper .chat-window-toggle::after{display:none}
 .chat-window-wrapper .chat-message.chat-message-from-bot{border-radius:4px 14px 14px 14px}
 .chat-window-wrapper .chat-message.chat-message-from-user{border-radius:14px 4px 14px 14px}
 .chat-window-wrapper .chat-footer::before{content:"${note}";display:block;background:#f4f8fb;color:#4a6378;font-size:13px;line-height:1.4;padding:8px 14px}
@@ -57,6 +60,14 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
           ? { title: 'AIAG assistant', subtitle: 'Usually replies right away', footer: '', getStarted: 'New conversation', inputPlaceholder: 'Type your question …', closeButtonTooltip: 'Close' }
           : { title: 'AIAG-assistent', subtitle: 'Svarer normalt med det samme', footer: '', getStarted: 'Ny samtale', inputPlaceholder: 'Skriv dit spørgsmål …', closeButtonTooltip: 'Luk' },
       },
+    });
+    // Den røde "1" på chatknappen viser, at der venter en besked. Den skjules, når chatten er åbnet (huskes i fanen).
+    const seen = () => document.documentElement.classList.add('aiag-chat-seen');
+    try { if (sessionStorage.getItem('aiagChatSeen')) seen(); } catch (e) {}
+    document.addEventListener('click', (ev) => {
+      if (!ev.target.closest || !ev.target.closest('.chat-window-toggle')) return;
+      seen();
+      try { sessionStorage.setItem('aiagChatSeen', '1'); } catch (e) {}
     });
     // Chatboblen erstatter knappen "Skriv til os" nederst på mobilen.
     document.querySelectorAll('.fab').forEach((f) => f.remove());
