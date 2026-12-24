@@ -11,7 +11,7 @@ if (CHAT_WEBHOOK && (CHAT_LIVE === true || CHAT_TEST)) {
   const en = document.documentElement.lang === 'en';
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = 'https://cdn.jsdelivr.net/npm/@n8n/chat@2.4.0/dist/style.css';
+  css.href = '/vendor/n8n-chat-2.4.0/style.css';
   document.head.appendChild(css);
   const theme = document.createElement('style');
   // Udseende "Udkast A · Nat" med logoet (retning 1, valgt af founderen december 2026). Kun brandfarver fra /brand/tokens.json.
@@ -45,7 +45,7 @@ html.aiag-chat-seen .chat-window-wrapper .chat-window-toggle::after{display:none
 .chat-window-wrapper .chat-input-send-button[disabled]{color:#fff;opacity:.55}`;
   document.head.appendChild(theme);
   try {
-    const { createChat } = await import('https://cdn.jsdelivr.net/npm/@n8n/chat@2.4.0/dist/chat.bundle.es.js');
+    const { createChat } = await import('/vendor/n8n-chat-2.4.0/chat.bundle.es.js');
     createChat({
       webhookUrl: CHAT_WEBHOOK,
       mode: 'window',
