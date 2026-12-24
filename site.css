@@ -297,3 +297,13 @@ footer a{color:#fff}
 /* Større trykflader på mobil (mindst 24 px; WCAG 2.5.8) */
 .flinks a{display:inline-flex;align-items:center;min-height:32px}
 .direct a,.crumb a{display:inline-block;padding:4px 0}
+/* Demo-kort med rigtigt skærmbillede (dec. 2026) */
+.democta{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.democta .dtext b{display:block;font:800 20px Archivo,sans-serif}
+.democta .dtext p{color:var(--soft);margin:6px 0 16px}
+.dshot{margin:0;position:relative}
+.dshot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(6,27,46,.14)}
+.dshot>a{position:absolute;inset:0 0 24px 0;border-radius:12px}
+.dshot figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:820px){.democta{grid-template-columns:minmax(0,1fr);padding:18px}}
+.dshot picture{display:block}
