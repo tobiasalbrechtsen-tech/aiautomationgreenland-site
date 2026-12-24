@@ -292,8 +292,8 @@ footer a{color:#fff}
 /* Mærkning af illustrationer i toppen + hvem man taler med (dec. 2026) */
 .night b .ex,.chat .bar .ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(143,208,238,.18);border:1px solid rgba(143,208,238,.45);color:#cfe3f1;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
 .chat .bar .ex{margin-left:auto}
-.who{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:#cfe3f1;font-size:15px;line-height:1.4}
-.who img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(143,208,238,.5)}
+.talk{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:#cfe3f1;font-size:15px;line-height:1.4}
+.talk img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(143,208,238,.5)}
 /* Større trykflader på mobil (mindst 24 px; WCAG 2.5.8) */
 .flinks a{display:inline-flex;align-items:center;min-height:32px}
 .direct a,.crumb a{display:inline-block;padding:4px 0}
